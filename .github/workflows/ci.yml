@@ -19,6 +19,9 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run acceptance tests
         run: mkdir -p reports && pytest --cucumberjson=reports/cucumber.json --junitxml=reports/junit.xml
+      - name: Normalize report tags
+        if: success() || failure()
+        run: python tools/cucumber_tags.py reports/cucumber.json
       - name: Report build to Ketryx
         uses: Ketryx/ketryx-github-action@v1
         if: (success() || failure()) && vars.KETRYX_PROJECT != ''
