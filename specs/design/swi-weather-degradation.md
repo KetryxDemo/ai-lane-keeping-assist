@@ -1,7 +1,6 @@
 ---
 itemId: swi-weather-degradation
 itemType: Software Item Spec
-itemFulfills: KXITM7TXC3HHY3D8MVTTDVGR8V91A9K,req-weather-full-authority-band
 ASIL: ASIL B
 ---
 
